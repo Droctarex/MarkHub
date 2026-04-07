@@ -1,0 +1,15 @@
+{
+  "name": "@markhub/utils",
+  "version": "0.1.0",
+  "description": "MarkHub Shared Utilities",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "develop": "tsc --watch"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "markhub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MarkHub - All-in-one SEO, Social Media, Email & Calendar Management Platform",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "turbo run format",
+    "db:migrate": "cd apps/api && npm run db:migrate",
+    "db:seed": "cd apps/api && npm run db:seed",
+    "api": "cd apps/api && npm run dev",
+    "web": "cd apps/web && npm run dev",
+    "worker": "cd apps/worker && npm run dev"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "turbo": "^1.10.0",
+    "prettier": "^3.0.0",
+    "eslint": "^8.50.0"
+  }
+}

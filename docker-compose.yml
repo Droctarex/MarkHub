@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: markhub
+      POSTGRES_PASSWORD: markhub_password
+      POSTGRES_DB: markhub
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mongo:
+    image: mongo:6.0
+    environment:
+      MONGO_INITDB_DATABASE: markhub
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - '3001:3001'
+    environment:
+      DATABASE_URL: postgresql://markhub:markhub_password@postgres:5432/markhub
+      MONGO_URI: mongodb://mongo:27017/markhub
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - postgres
+      - mongo
+      - redis
+    volumes:
+      - ./apps/api:/app/apps/api
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - '3000:3000'
+    environment:
+      NEXT_PUBLIC_API_URL: http://api:3001
+    depends_on:
+      - api
+    volumes:
+      - ./apps/web:/app/apps/web
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://markhub:markhub_password@postgres:5432/markhub
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./apps/worker:/app/apps/worker
+
+volumes:
+  postgres_data:
+  mongo_data:
+  redis_data:

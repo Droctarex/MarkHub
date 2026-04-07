@@ -1,0 +1,26 @@
+{
+  "name": "@markhub/worker",
+  "version": "0.1.0",
+  "description": "MarkHub Worker - BullMQ Background Jobs",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "ts-node src/main.ts",
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "lint": "eslint \"src/**/*.ts\"",
+    "format": "prettier --write \"src/**/*.ts\""
+  },
+  "dependencies": {
+    "bull": "^4.11.0",
+    "redis": "^4.6.0",
+    "typeorm": "^0.3.0",
+    "pino": "^8.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0",
+    "eslint": "^8.50.0",
+    "prettier": "^3.0.0"
+  }
+}
